@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual & Jogos Sensuais</title>
+<style>
+  body { font-family: Arial; background:#111; color:#fff; margin:0; padding:0; }
+  .menu, .sub-menu { display:flex; justify-content:center; flex-wrap:wrap; padding:10px; background:#222; }
+  .menu button, .sub-menu button { margin:5px; padding:10px 20px; font-size:16px; cursor:pointer; background:#444; color:#fff; border:none; border-radius:5px; }
+  .menu button:hover, .sub-menu button:hover { background:#555; }
+  .aba { display:none; padding:20px; }
+  .carta, .ordem, .pergunta { margin-top:20px; background:#222; padding:20px; border-radius:10px; text-align:center; }
+  button { cursor:pointer; margin:5px; padding:10px 15px; font-size:14px; border:none; border-radius:5px; background:#444; color:#fff; }
+  button:hover { background:#555; }
+  svg { margin-top:15px; background:#000; border-radius:10px; }
+</style>
+</head>
+<body>
+
+<!-- Tela inicial -->
+<div id="inicio" class="aba" style="display:block; text-align:center; padding:50px;">
+  <h1>Bem-vindo ao Manual & Jogos Sensuais</h1>
+  <p>Deseja estudar ou jogar?</p>
+  <button onclick="mostrarAba('manuais')">Estudar</button>
+  <button onclick="mostrarAba('jogos')">Jogar</button>
+</div>
+
+<!-- Manuais -->
+<div id="manuais" class="aba">
+  <h1>Manuais Completos</h1>
+  <div class="sub-menu">
+    <button onclick="mostrarSecao('zonas')">Zonas Erógenas</button>
+    <button onclick="mostrarSecao('massagem')">Massagem Tântrica</button>
+    <button onclick="mostrarSecao('lingerie')">Vestimentas / Lingerie</button>
+    <button onclick="mostrarSecao('ambientes')">Ambientes</button>
+  </div>
+  <div id="zonas" class="manualSecao">
+    <h2>Zonas Erógenas</h2>
+    <p><strong>Masculino:</strong> pênis, escroto, períneo, mamilos, pescoço, costas, coxas internas.</p>
+    <p><strong>Feminino:</strong> clitóris, vulva externa, mamilos, pescoço, costas, coxas internas, nádegas.</p>
+  </div>
+  <div id="massagem" class="manualSecao" style="display:none;">
+    <h2>Massagem Tântrica</h2>
+    <p>Use óleo ou gel, explore zonas externas antes do contato íntimo. Tempo sugerido por zona: 15–60s. Alterne pressão e ritmo. Comece devagar e aumente intensidade. Concentre-se na respiração e conexão.</p>
+  </div>
+  <div id="lingerie" class="manualSecao" style="display:none;">
+    <h2>Vestimentas / Lingerie</h2>
+    <p>Cores: vermelho (paixão), preto (sedução), branco (suavidade), rosa/roxo (delicadeza), azul/verde (curiosidade)</p>
+    <p>Tecidos: seda/cetim (luxo e deslizamento), renda (mistério), algodão/microfibra (conforto), couro/vinil (dominação)</p>
+    <p>Modelos: calcinha tailandesa, body rendado, conjunto sutiã+calcinha, meias/ligas</p>
+  </div>
+  <div id="ambientes" class="manualSecao" style="display:none;">
+    <h2>Ambientes</h2>
+    <p>Casa: quarto, sala, banheiro, varanda. Privacidade, iluminação suave, música sensual, aroma agradável. Adapte a atmosfera ao clima que deseja criar.</p>
+  </div>
+</div>
+
+<!-- Jogos -->
+<div id="jogos" class="aba">
+  <h1>Jogos Sensuais</h1>
+  <div class="sub-menu">
+    <button onclick="mostrarJogo(1)">Jogo 1 – Cartas</button>
+    <button onclick="mostrarJogo(2)">Jogo 2 – Ordens</button>
+    <button onclick="mostrarJogo(3)">Jogo 3 – Perguntas</button>
+    <button onclick="mostrarJogo(4)">Jogo 4 – Dominação</button>
+  </div>
+
+  <!-- Jogo 1 -->
+  <div id="jogo1" class="jogoSecao" style="display:none;">
+    <h2>Jogo 1 – Cartas Interativas Minimalistas</h2>
+    <div class="carta">
+      <h3 id="acao1"></h3>
+      <p id="descricao1"></p>
+      <p id="tempo1"></p>
+      <p id="nivel1"></p>
+      <svg width="200" height="400">
+        <rect x="80" y="50" width="40" height="200" fill="#888" />
+        <circle cx="100" cy="40" r="20" fill="#888"/>
+        <line id="movimento1" x1="100" y1="60" x2="120" y2="120" stroke="red" stroke-width="3" marker-end="url(#arrow1)" />
+        <defs>
+          <marker id="arrow1" markerWidth="10" markerHeight="10" refX="0" refY="3" orient="auto" markerUnits="strokeWidth">
+            <path d="M0,0 L0,6 L9,3 z" fill="red" />
+          </marker>
+        </defs>
+      </svg>
+      <button id="startBtn1">Iniciar</button>
+      <button id="proxNivel1">Próximo nível</button>
+      <button id="mesmoNivel1">Manter nível</button>
+      <button id="proxCarta1">Próxima carta</button>
+    </div>
+  </div>
+
+  <!-- Jogo 2 -->
+  <div id="jogo2" class="jogoSecao" style="display:none;">
+    <h2>Jogo 2 – Ordens</h2>
+    <div class="ordem">
+      <h3 id="ordem2"></h3>
+      <p id="tempo2"></p>
+      <button id="startBtn2">Iniciar</button>
+      <button id="proxNivel2">Próximo nível</button>
+      <button id="proxOrdem2">Próxima ordem</button>
+    </div>
+  </div>
+
+  <!-- Jogo 3 -->
+  <div id="jogo3" class="jogoSecao" style="display:none;">
+    <h2>Jogo 3 – Perguntas</h2>
+    <div class="pergunta">
+      <h3 id="pergunta3"></h3>
+      <button id="respostaSim3">Sim</button>
+      <button id="respostaNao3">Não</button>
+      <p id="pontuacao3"></p>
+    </div>
+  </div>
+
+  <!-- Jogo 4 -->
+  <div id="jogo4" class="jogoSecao" style="display:none;">
+    <h2>Jogo 4 – Dominação</h2>
+    <div class="ordem">
+      <h3 id="ordem4"></h3>
+      <p id="tempo4"></p>
+      <button id="startBtn4">Iniciar</button>
+      <button id="proxNivel4">Próximo nível</button>
+      <button id="proxOrdem4">Próxima ordem</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Funções abas */
+let abas=['inicio','manuais','jogos'];
+function mostrarAba(aba){abas.forEach(a=>document.getElementById(a).style.display=(a===aba?'block':'none'));}
+
+function mostrarSecao(secao){
+  let secoes=['zonas','massagem','lingerie','ambientes'];
+  secoes.forEach(s=>document.getElementById(s).style.display=(s===secao?'block':'none'));
+}
+
+function mostrarJogo(jogo){
+  let jogos=[1,2,3,4];
+  jogos.forEach(j=>document.getElementById('jogo'+j).style.display=(j===jogo?'block':'none'));
+}
+
+/* Aqui você adicionaria: 
+   - Arrays completos de 100 cartas Jogo 1
+   - 50 ordens Jogo 2
+   - 100 perguntas Jogo 3
+   - Ordens dominação Jogo 4
+   - Lógica de temporizadores, pontuação, níveis
+   - Botões para avançar cartas, ordens, perguntas
+*/
+
+</script>
+
+</body>
+</html>
